@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>Student Marksheet</title>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet"
+    href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <style>
+
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            padding: 40px 15px;
+        }
+
+        .main-box {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: gray;
+            margin-bottom: 25px;
+        }
+
+        .form-control {
+            height: 45px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .btn-submit:hover {
+            background: #5145b8;
+            color: white;
+        }
+
+        .result {
+            background: #f1f2ff;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .result p {
+            margin-bottom: 12px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="row">
+
+            <div class="col-md-8 offset-md-2">
+
+                <div class="main-box">
+
+                    <h2>Student Marksheet</h2>
+
+                    <p class="subtitle">
+                        Enter Your Subject Marks
+                    </p>
+
+                    <!-- Subject Marks -->
+
+                    <input type="number"
+                    id="pid"
+                    placeholder="Enter Physics marks"
+                    class="form-control" min="0" max="100">
+
+                    <input type="number"
+                    id="cid"
+                    placeholder="Enter Chemistry marks"
+                    class="form-control" min="0" max="100">
+
+                    <input type="number"
+                    id="mid"
+                    placeholder="Enter Maths marks"
+                    class="form-control" min="0" max="100">
+
+                    <input type="number"
+                    id="eid"
+                    placeholder="Enter English marks"
+                    class="form-control" min="0" max="100">
+
+                    <input type="number"
+                    id="uid"
+                    placeholder="Enter Urdu marks"
+                    class="form-control" min="0" max="100">
+
+
+                    <!-- Total Marks Input -->
+
+                    <input type="number"
+                    id="tid"
+                    placeholder="Total Obtained Marks"
+                    class="form-control"
+                    readonly>
+
+
+                    <!-- Result -->
+
+                    <div class="result">
+
+                        <p id="total">
+                            Maximum Marks: 500
+                        </p>
+
+                        <p id="obtained">
+                            Obtained Marks:
+                        </p>
+
+                        <p id="percentage">
+                            Percentage:
+                        </p>
+
+                        <p id="grade">
+                            Grade:
+                        </p>
+
+                        <p id="status">
+                            Result:
+                        </p>
+
+                    </div>
+
+
+                    <button type="button"
+                    class="btn btn-submit"
+                    onclick="marksheet()">
+
+                        Submit
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        function marksheet() {
+
+            // Get Subject Marks
+
+            var p = document.getElementById("pid").value;
+
+            var c = document.getElementById("cid").value;
+
+            var m = document.getElementById("mid").value;
+
+            var e = document.getElementById("eid").value;
+
+            var u = document.getElementById("uid").value;
+
+
+            // Check Empty Fields
+
+            if (p === "" || c === "" || m === "" ||
+                e === "" || u === "") {
+
+                alert("Please enter all subject marks.");
+                return;
+
+            }
+
+
+            // Convert Marks into Numbers
+
+            p = Number(p);
+            c = Number(c);
+            m = Number(m);
+            e = Number(e);
+            u = Number(u);
+
+
+            // Check Marks
+
+            if (p < 0 || p > 100 ||
+                c < 0 || c > 100 ||
+                m < 0 || m > 100 ||
+                e < 0 || e > 100 ||
+                u < 0 || u > 100) {
+
+                alert("Marks must be between 0 and 100.");
+                return;
+
+            }
+
+
+            // Calculate Total Obtained Marks
+
+            var obtained = p + c + m + e + u;
+
+
+            // Display Total Inside Input
+
+            document.getElementById("tid").value = obtained;
+
+
+            // Calculate Percentage
+
+            var total = 500;
+
+            var percentage = (obtained / total) * 100;
+
+            document.getElementById("obtained").innerHTML =
+                "Obtained Marks: " + obtained;
+
+            document.getElementById("percentage").innerHTML =
+                "Percentage: " + percentage.toFixed(2) + "%";
+
+
+            // Calculate Grade
+
+            var grade;
+
+            if (percentage >= 80) {
+                grade = "A+";
+            }
+
+            else if (percentage >= 70) {
+                grade = "A";
+            }
+
+            else if (percentage >= 60) {
+                grade = "B";
+            }
+
+            else if (percentage >= 50) {
+                grade = "C";
+            }
+
+            else if (percentage >= 40) {
+                grade = "D";
+            }
+
+            else {
+                grade = "F";
+            }
+
+            document.getElementById("grade").innerHTML =
+                "Grade: " + grade;
+
+
+            // Pass or Fail
+
+            if (percentage >= 40) {
+
+                document.getElementById("status").innerHTML =
+                    "Result: PASS";
+
+                document.getElementById("status").style.color = "green";
+
+            }
+
+            else {
+
+                document.getElementById("status").innerHTML =
+                    "Result: FAIL";
+
+                document.getElementById("status").style.color = "red";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
+

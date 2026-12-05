@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Todo Application</title>
+
+    <!-- Required Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet"
+    href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <style>
+
+        body {
+            background-color: #f4f6f9;
+            font-family: Arial, sans-serif;
+        }
+
+        .main-box {
+            background-color: white;
+            max-width: 650px;
+            margin: 70px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        #todo-input {
+            border-radius: 6px;
+            padding: 12px;
+        }
+
+        .add-btn {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .add-btn:hover {
+            background-color: #0056b3;
+            color: white;
+        }
+
+        .delete-all {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .delete-all:hover {
+            background-color: #bd2130;
+            color: white;
+        }
+
+        ol {
+            padding-left: 25px;
+        }
+
+        li {
+            background-color: #f8f9fa;
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 6px;
+            word-break: break-word;
+        }
+
+        li button {
+            margin-left: 8px;
+            margin-top: 5px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="main-box">
+
+            <h2 class="text-center">
+                My To-Do List
+            </h2>
+
+            <!-- Input Field -->
+
+            <div class="form-group">
+
+                <input type="text"
+                id="todo-input"
+                class="form-control"
+                placeholder="Enter your todo list">
+
+            </div>
+
+            <!-- Add Button -->
+
+            <button class="btn add-btn"
+            onclick="addtodo()">
+                + Add Todo List
+            </button>
+
+            <!-- Delete All Button -->
+
+            <button class="btn delete-all"
+            onclick="deletetodo()">
+                Delete All Items
+            </button>
+
+            <hr>
+
+            <!-- Todo List -->
+
+            <ol id="listitem">
+
+            </ol>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // Add Todo Function
+
+        function addtodo() {
+
+            var input = document.getElementById("todo-input");
+
+            var list = document.getElementById("listitem");
+
+            if (input.value.trim() === "") {
+                alert("Please enter a task!");
+                return;
+            }
+
+            var listelement = document.createElement("li");
+
+            var listtext = document.createTextNode(input.value);
+
+            listelement.appendChild(listtext);
+
+
+            // Delete Button
+
+            var delbtn = document.createElement("button");
+
+            var delbtntext = document.createTextNode("Delete");
+
+            delbtn.appendChild(delbtntext);
+
+            delbtn.setAttribute("onclick", "delTodo(this)");
+
+            delbtn.setAttribute("class", "btn btn-danger btn-sm");
+
+            listelement.appendChild(delbtn);
+
+
+            // Edit Button
+
+            var editbtn = document.createElement("button");
+
+            var editbtntext = document.createTextNode("Edit");
+
+            editbtn.appendChild(editbtntext);
+
+            editbtn.setAttribute("onclick", "editTodo(this)");
+
+            editbtn.setAttribute("class", "btn btn-warning btn-sm");
+
+            listelement.appendChild(editbtn);
+
+
+            // Add List Item
+
+            list.appendChild(listelement);
+
+            console.log(listelement);
+
+            input.value = "";
+
+        }
+
+
+        // Delete All Function
+
+        function deletetodo() {
+
+            var list = document.getElementById("listitem");
+
+            list.innerHTML = "";
+
+        }
+
+
+        // Delete Individual Todo
+
+        function delTodo(e) {
+
+            e.parentNode.remove();
+
+        }
+
+
+        // Edit Todo Function
+
+        function editTodo(e) {
+
+            var currentli = e.parentNode.firstChild;
+
+            var inputfield = prompt("Enter update value:");
+
+            if (inputfield !== null && inputfield.trim() !== "") {
+
+                currentli.nodeValue = inputfield.trim();
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
